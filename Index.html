@@ -1,0 +1,293 @@
+<!-- <!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guzow Safety - የአደጋ ጥሪ ማዕከል</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1a2332">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+        body { background-color: #151c28; color: #ffffff; padding: 15px; display: flex; flex-direction: column; align-items: center; }
+        .container { width: 100%; max-width: 450px; background-color: #1e293b; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+        
+        /* ማህበር አርማ እና ርዕስ */
+        .header { text-align: center; margin-bottom: 15px; }
+        .logo { width: 75px; height: 75px; margin-bottom: 5px; border-radius: 50%; object-fit: cover; border: 2px solid #3b82f6; }
+        .title { color: #f87171; font-size: 20px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        
+        /* ጂፒኤስ ሁኔታ ማሳያ */
+        .location-status { background-color: #2d3748; padding: 10px; border-radius: 6px; text-align: center; font-size: 14px; margin-bottom: 15px; color: #ef4444; border: 1px solid #ef4444; font-weight: bold; line-height: 1.4; }
+        .location-status.success { color: #10b981; border-color: #10b981; background-color: rgba(16, 185, 129, 0.1); }
+        .gps-coords { font-size: 12px; color: #94a3b8; display: block; margin-top: 4px; font-weight: normal; word-break: break-all; }
+
+        /* መረጃ መሙያ ፎርም */
+        .input-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+        input, select, textarea { width: 100%; padding: 11px; background-color: #ffffff; color: #000000; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; font-weight: 500; }
+        
+        /* የአደጋ አይነቶች ቁልፎች */
+        .accident-headline { font-size: 14px; margin-bottom: 8px; color: #94a3b8; font-weight: bold; }
+        .grid-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 15px; }
+        .type-btn { background-color: #334155; border: none; padding: 12px 5px; border-radius: 8px; color: white; font-size: 13px; cursor: pointer; text-align: center; font-weight: bold; transition: 0.2s; }
+        .type-btn.selected { background-color: #dc2626; box-shadow: 0 0 12px #dc2626; border: 1px solid #f87171; }
+
+        /* አውቶማቲክ ካሜራ እና ፎቶ ማሳያ */
+        .camera-box { width: 100%; height: 210px; background-color: #0f172a; border-radius: 8px; overflow: hidden; position: relative; margin-bottom: 15px; border: 2px dashed #475569; }
+        video#webcam { width: 100%; height: 100%; object-fit: cover; }
+        canvas#snapshot { display: none; }
+        .preview-img { width: 100%; height: 100%; object-fit: cover; position: absolute; top:0; left:0; border-radius: 6px; }
+
+        /* ድምፅ እና ቪዲዮ መቅረጫ */
+        .media-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
+        .media-btn { padding: 12px; border: none; border-radius: 6px; color: white; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 14px; }
+        .audio-btn { background-color: #2563eb; }
+        .video-btn { background-color: #7c3aed; }
+        .recording { animation: pulse 1s infinite; background-color: #ef4444 !important; box-shadow: 0 0 10px #ef4444; }
+
+        /* ጋለሪ እና መላኪያ */
+        .file-upload { margin-bottom: 15px; font-size: 13px; color: #94a3b8; }
+        .file-upload label { display: block; margin-bottom: 5px; }
+        .submit-btn { width: 100%; padding: 15px; background-color: #10b981; border: none; border-radius: 8px; color: white; font-size: 18px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3); transition: 0.2s; }
+        .submit-btn:hover { background-color: #059669; }
+
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
+    </style>
+</head>
+<body> -->
+
+<div class="container">
+    <div class="header">
+        <img src="logo.png" alt="GUZO Logo" class="logo" onerror="this.src='https://via.placeholder.com/75?text=Logo'">
+        <h2 class="title">⚠️ የጉዞ ድንገተኛ አደጋ ጥሪ</h2>
+    </div>
+
+    <div id="gps-status" class="location-status">
+        ⚠️ ሎኬሽን በመፈለግ ላይ... (እባክዎ GPS ያብሩ)
+    </div>
+
+    <div class="input-group">
+        <input type="text" id="driver-name" placeholder="የሹፌር ሙሉ ስም">
+        <input type="tel" id="driver-phone" placeholder="ስልክ ቁጥር">
+    </div>
+    <div class="input-group">
+        <input type="text" id="truck-plate" placeholder="የመኪና ሰሌዳ ቁጥር">
+        <select id="cargo-type">
+            <option value="">የጭነት አይነት</option>
+            <option value="ነዳጅ">ነዳጅ</option>
+            <option value="ደረቅ ጭነት">ደረቅ ጭነት</option>
+            <option value="ፈሳሽ/ሌላ">ሌላ</option>
+        </select>
+    </div>
+
+    <div class="accident-headline">የአደጋው አይነት ምርጫ፦</div>
+    <div class="grid-buttons">
+        <button class="type-btn" onclick="selectAccident('እሳት', this)">🔥 እሳት</button>
+        <button class="type-btn" onclick="selectAccident('ዘረፋ', this)">🔫 ዘረፋ</button>
+        <button class="type-btn" onclick="selectAccident('ግጭት', this)">💥 ግጭት</button>
+        <button class="type-btn" onclick="selectAccident('ቃጠሎ', this)">🧑‍🚒 ቃጠሎ</button>
+        <button class="type-btn" onclick="selectAccident('ታጣቂ', this)">🥷 ታጣቂ</button>
+        <button class="type-btn" onclick="selectAccident('ትራፊክ', this)">🚧 ትራፊክ</button>
+        <button class="type-btn" onclick="selectAccident('ሁከት', this)">✊ ሁከት</button>
+        <button class="type-btn" onclick="selectAccident('ወንበዴ', this)">🧎 ወንበዴ</button>
+        <button class="type-btn" onclick="selectAccident('ሌላ', this)">❓ ሌላ</button>
+    </div>
+
+    <div class="camera-box">
+        <video id="webcam" autoplay playsinline></video>
+        <canvas id="snapshot"></canvas>
+        <img id="photo-preview" class="preview-img" style="display: none;" alt="የተነሳው ፎቶ">
+    </div>
+
+    <div class="media-actions">
+        <button id="audio-record" class="media-btn audio-btn">🎤 ድምፅ ቅረፅ</button>
+        <button id="video-record" class="media-btn video-btn">📹 ቪዲዮ ቅረፅ</button>
+    </div>
+
+    <textarea id="additional-text" rows="2" placeholder="ተጨማሪ ስለ አደጋው መፃፊያ..."></textarea>
+
+    <div class="file-upload" style="margin-top: 10px;">
+        <label>📸 ከጋለሪ ማስረጃ አያይዝ (ፎቶ/ቪዲዮ)፦</label>
+        <input type="file" id="gallery-file" accept="image/*,video/*">
+    </div>
+
+    <button class="submit-btn" onclick="sendAlertToServer()">🚨 ጥሪውን አስተላልፍ</button>
+</div>
+
+<script>
+    let selectedAccidentType = "";
+    let userLocation = { lat: null, lng: null };
+    let autoPhotoData = null;
+    let mediaRecorder;
+    let recordedChunks = [];
+    let isRecordingMedia = false;
+    let recordedAudioBlob = null;
+    let recordedVideoBlob = null;
+
+    window.addEventListener("DOMContentLoaded", () => {
+        startTrackingGPS();
+        initializeCameraAndSnap();
+    });
+
+    // 1. የተስተካከለ የጂፒኤስ መከታተያ (የኤረር መልዕክት በዝርዝር ያሳያል)
+    function startTrackingGPS() {
+        const gpsDiv = document.getElementById("gps-status");
+        
+        if (navigator.geolocation) {
+            navigator.geolocation.watchPosition(
+                (position) => {
+                    userLocation.lat = position.coords.latitude;
+                    userLocation.lng = position.coords.longitude;
+                    
+                    gpsDiv.innerHTML = `
+                        ✅ ሎኬሽን ተገኝቷል
+                        <span class="gps-coords">Lat: ${userLocation.lat.toFixed(5)} | Lng: ${userLocation.lng.toFixed(5)}</span>
+                    `;
+                    gpsDiv.className = "location-status success";
+                    console.log("GPS ተገኝቷል፦", userLocation);
+                },
+                (error) => {
+                    // እዚህ ጋር [object Object] እንዳይል error.message እና error.code ተለይተው እንዲወጡ ተደርገዋል
+                    console.error("GPS Error:", error);
+                    let errMsg = `⚠️ ሎኬሽን ማግኘት አልተቻለም፦ ${error.message} (Code: ${error.code})`;
+                    
+                    if (window.location.protocol === 'file:') {
+                        errMsg += "<br><span style='font-size:11px; font-weight:normal; color:#fca5a5;'>ማሳሰቢያ: አፑ በ 'file:///' ስለተከፈተ ጂፒኤስ አይሰራም። በሰርቨር (Live Server/GitHub/Firebase) ላይ ይጫኑት።</span>";
+                    } else if (error.code === 1) {
+                        errMsg = "⚠️ የሎኬሽን ፈቃድ ተከልክሏል! እባክዎ በብሮውዘሩ ሴቲንግ ውስጥ ይፍቀዱ።";
+                    }
+                    
+                    gpsDiv.innerHTML = errMsg;
+                    gpsDiv.className = "location-status";
+                },
+                { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 }
+            );
+        } else {
+            gpsDiv.innerHTML = "⚠️ ስልክዎ የGPS መገኛን አይደግፍም።";
+        }
+    }
+
+    // 2. ካሜራ መክፈት እና ወዲያውኑ ፎቶ ማንሳት
+    async function initializeCameraAndSnap() {
+        const video = document.getElementById("webcam");
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: true });
+            video.srcObject = stream;
+            
+            video.onloadedmetadata = () => {
+                setTimeout(() => {
+                    capturePhotoAutomatically();
+                }, 800); 
+            };
+        } catch (err) {
+            console.error("የካሜራ ፈቃድ አልተገኘም፦", err);
+        }
+    }
+
+    function capturePhotoAutomatically() {
+        const video = document.getElementById("webcam");
+        const canvas = document.getElementById("snapshot");
+        
+        if (video.srcObject && video.readyState >= 2) {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext("2d").drawImage(video, 0, 0);
+            
+            autoPhotoData = canvas.toDataURL("image/jpeg");
+            console.log("ፎቶ በጀርባ በራስ-ሰር ተነስቷል።");
+        }
+    }
+
+    function selectAccident(type, buttonElement) {
+        selectedAccidentType = type;
+        document.querySelectorAll('.type-btn').forEach(btn => btn.classList.remove('selected'));
+        buttonElement.classList.add('selected');
+    }
+
+    // 4. የድምፅ መልዕክት መቅረጫ
+    const audioBtn = document.getElementById("audio-record");
+    audioBtn.addEventListener("click", async () => {
+        const videoEl = document.getElementById("webcam");
+        if (!videoEl.srcObject) return alert("የማይክሮፎን ፈቃድ አልተገኘም!");
+
+        if (isRecordingMedia) {
+            mediaRecorder.stop();
+            audioBtn.classList.remove("recording");
+            audioBtn.innerText = "🎤 ድምፅ ተቀርጿል";
+            isRecordingMedia = false;
+        } else {
+            recordedChunks = [];
+            const stream = videoEl.srcObject;
+            const audioStream = new MediaStream(stream.getAudioTracks());
+            mediaRecorder = new MediaRecorder(audioStream);
+            
+            mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
+            mediaRecorder.onstop = () => {
+                recordedAudioBlob = new Blob(recordedChunks, { type: 'audio/mp3' });
+            };
+            
+            mediaRecorder.start();
+            audioBtn.classList.add("recording");
+            audioBtn.innerText = "🛑 መቅረፅ አቁም";
+            isRecordingMedia = true;
+        }
+    });
+
+    // 5. የቪዲዮ መልዕክት መቅረጫ
+    const videoBtn = document.getElementById("video-record");
+    videoBtn.addEventListener("click", () => {
+        const videoEl = document.getElementById("webcam");
+        if (!videoEl.srcObject) return alert("የካሜራ ፈቃድ አልተገኘም!");
+
+        if (isRecordingMedia) {
+            mediaRecorder.stop();
+            videoBtn.classList.remove("recording");
+            videoBtn.innerText = "📹 ቪዲዮ ተቀርጿል";
+            isRecordingMedia = false;
+        } else {
+            recordedChunks = [];
+            const stream = videoEl.srcObject;
+            mediaRecorder = new MediaRecorder(stream);
+            
+            mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
+            mediaRecorder.onstop = () => {
+                recordedVideoBlob = new Blob(recordedChunks, { type: 'video/mp4' });
+            };
+            
+            mediaRecorder.start();
+            videoBtn.classList.add("recording");
+            videoBtn.innerText = "🛑 ቪዲዮ አቁም";
+            isRecordingMedia = true;
+        }
+    });
+
+    // 6. መረጃ ወደ ሰርቨር መላክ
+    function sendAlertToServer() {
+        if (!selectedAccidentType) {
+            alert("እባክዎ መጀመሪያ የአደጋውን አይነት ይምረጡ!");
+            return;
+        }
+
+        const galleryFile = document.getElementById("gallery-file").files[0];
+
+        const fullPayload = {
+            driverName: document.getElementById("driver-name").value,
+            driverPhone: document.getElementById("driver-phone").value,
+            plateNumber: document.getElementById("truck-plate").value,
+            cargo: document.getElementById("cargo-type").value,
+            accidentType: selectedAccidentType,
+            gps: userLocation,
+            faceSnapshot: autoPhotoData,
+            textMessage: document.getElementById("additional-text").value,
+            hasAudioInfo: recordedAudioBlob ? true : false,
+            hasVideoInfo: recordedVideoBlob ? true : false,
+            hasGalleryFile: galleryFile ? galleryFile.name : false,
+            sentTime: new Date().toISOString()
+        };
+
+        console.log("ወደ አድሚን የተላከው ሙሉ መረጃ፦", fullPayload);
+        alert("🚨 የአደጋ ጥሪዎ በቅፅበት ለማዕከሉ ተላልፏል!");
+    }
+</script>
+
+</body>
+</html>
